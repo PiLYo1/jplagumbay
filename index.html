@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JP Lagumbay — SaaS Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #060608;
+    --bg2: #0d0d12;
+    --bg3: #13131a;
+    --border: rgba(255,255,255,0.07);
+    --border-light: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --text-muted: #6b6b80;
+    --text-dim: #3a3a4a;
+    --accent: #7c6fff;
+    --accent2: #a78bfa;
+    --gold: #d4a853;
+    --green: #4a7c59;
+    --green-light: #6aab7c;
+    --teal: #2dd4bf;
+    --blue: #3b82f6;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(6,6,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent2); }
+
+  nav ul {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text) !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, border-color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(255,255,255,0.25) !important;
+    color: var(--text) !important;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,111,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    bottom: -100px; right: 100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent2);
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 32px;
+    max-width: 900px;
+  }
+
+  h1 .dim { color: var(--text-dim); }
+
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 52px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-light);
+    color: var(--text-muted);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+  .hero-stats {
+    display: flex;
+    gap: 56px;
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    padding: 0 60px;
+    margin-bottom: 64px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent2);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  h2 .muted { color: var(--text-muted); font-weight: 300; }
+
+  /* ─── PROJECTS ─── */
+  #projects { padding: 100px 0; }
+
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 60px;
+  }
+
+  /* ─── PROJECT CARD ─── */
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+    transition: border-color 0.3s;
+    margin-bottom: 24px;
+  }
+
+  .project-card:hover { border-color: var(--border-light); }
+
+  .project-card.reverse { direction: rtl; }
+  .project-card.reverse > * { direction: ltr; }
+
+  .project-info {
+    padding: 56px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-light);
+    color: var(--text-muted);
+  }
+
+  .tag.accent { border-color: rgba(124,111,255,0.4); color: var(--accent2); }
+  .tag.green { border-color: rgba(106,171,124,0.4); color: var(--green-light); }
+  .tag.gold { border-color: rgba(212,168,83,0.4); color: var(--gold); }
+  .tag.teal { border-color: rgba(45,212,191,0.4); color: var(--teal); }
+  .tag.blue { border-color: rgba(59,130,246,0.4); color: var(--blue); }
+
+  .project-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 32px;
+  }
+
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .project-features li {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .project-features li::before {
+    content: '—';
+    color: var(--text-dim);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .link-primary {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-light);
+    padding: 9px 20px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .link-primary:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
+
+  .link-primary svg { width: 12px; height: 12px; opacity: 0.7; }
+
+  /* ─── MOCK SCREENS ─── */
+  .project-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* each app gets its own background */
+  .screen-renigo { background: linear-gradient(135deg, #2a3a1e 0%, #1a2a12 100%); }
+  .screen-admin { background: linear-gradient(135deg, #0f1a1a 0%, #0a1010 100%); }
+  .screen-secure { background: linear-gradient(135deg, #111a11 0%, #0c140c 100%); }
+  .screen-erp { background: linear-gradient(135deg, #0c1828 0%, #071020 100%); }
+  .screen-tiktok { background: linear-gradient(135deg, #0a0a08 0%, #141208 100%); }
+  .screen-cpc { background: linear-gradient(135deg, #080c10 0%, #060a0e 100%); }
+
+  /* Glowing orb behind each mockup */
+  .screen-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ─── MOCK UI COMPONENTS ─── */
+  .mock-device {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 1;
+  }
+
+  .mock-device-mobile {
+    max-width: 220px;
+    border-radius: 28px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.1);
+  }
+
+  .mock-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .mock-dots { display: flex; gap: 5px; }
+  .mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .mock-url {
+    font-size: 9px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+    flex: 1;
+    text-align: center;
+  }
+
+  .mock-body { padding: 0; overflow: hidden; }
+
+  /* ─── RENIGO HOMEOWNER MOCK ─── */
+  .renigo-mock {
+    background: #4a5e2a;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 32px;
+  }
+
+  .renigo-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #fff;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .renigo-btn {
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.9);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 32px;
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .renigo-dots { display: flex; gap: 5px; }
+  .renigo-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .renigo-dot.active { background: rgba(255,255,255,0.8); width: 16px; border-radius: 3px; }
+  .renigo-powered { font-size: 8px; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+
+  /* ─── ADMIN DASHBOARD MOCK ─── */
+  .admin-mock {
+    background: #f8f9fa;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-topbar {
+    background: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .admin-topbar-title { font-size: 11px; font-weight: 600; color: #111; letter-spacing: 0.02em; }
+
+  .admin-avatar {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #4a5e2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .admin-content { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+  .admin-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .admin-qa-btn {
+    font-size: 7.5px;
+    padding: 4px 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    color: #374151;
+    background: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .admin-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+  .admin-stat-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .admin-stat-label { font-size: 7px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .admin-stat-num { font-size: 18px; font-weight: 700; color: #111; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+  .admin-stat-sub { font-size: 6.5px; color: #9ca3af; margin-top: 2px; }
+  .admin-stat-num.green { color: #4a7c59; }
+  .admin-stat-num.amber { color: #d97706; }
+
+  /* ─── SECURE APP MOCK ─── */
+  .secure-mock {
+    background: #fff;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .secure-bg {
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d1fae5' stroke-width='0.5'%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='40'/%3E%3C/g%3E%3C/svg%3E") center / cover;
+    opacity: 0.15;
+  }
+
+  .secure-icon {
+    width: 44px; height: 44px;
+    background: #4a5e2a;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .secure-icon svg { width: 20px; height: 20px; color: #fff; }
+
+  .secure-app-name { font-size: 15px; font-weight: 700; color: #111; position: relative; }
+  .secure-subtitle { font-size: 9px; color: #6b7280; position: relative; }
+
+  .secure-input-group { width: 100%; display: flex; flex-direction: column; gap: 6px; position: relative; }
+
+  .secure-input {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 9px;
+    color: #9ca3af;
+    width: 100%;
+  }
+
+  .secure-btn {
+    background: #4a5e2a;
+    color: #fff;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.04em;
+    width: 100%;
+    position: relative;
+  }
+
+  /* ─── ERP MOCK ─── */
+  .erp-mock {
+    background: #f9fafb;
+    min-height: 280px;
+    display: flex;
+  }
+
+  .erp-sidebar {
+    width: 90px;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .erp-logo { font-size: 9px; font-weight: 700; color: #3b82f6; margin-bottom: 12px; padding: 0 4px; letter-spacing: 0.02em; }
+  .erp-nav-group { font-size: 6.5px; color: #9ca3af; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px; margin-top: 8px; }
+
+  .erp-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border-radius: 5px;
+    font-size: 8px;
+    color: #374151;
+  }
+
+  .erp-nav-item.active { background: #eff6ff; color: #3b82f6; }
+  .erp-nav-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.5; flex-shrink: 0; }
+
+  .erp-main { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+
+  .erp-header { font-size: 13px; font-weight: 700; color: #111; font-family: 'Space Grotesk', sans-serif; }
+  .erp-sub { font-size: 8px; color: #9ca3af; }
+
+  .erp-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+  .erp-stat {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .erp-stat-label { font-size: 6.5px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .erp-stat-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    filter: blur(4px);
+  }
+
+  .erp-cal { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px; }
+  .erp-cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .erp-cal-title { font-size: 8px; font-weight: 600; color: #111; }
+  .erp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+
+  .erp-cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6px;
+    color: #9ca3af;
+    border-radius: 3px;
+  }
+
+  .erp-cal-day.today { background: #3b82f6; color: #fff; font-weight: 600; }
+  .erp-cal-day.has-event { position: relative; }
+  .erp-cal-day.has-event::after { content: ''; position: absolute; bottom: 1px; width: 3px; height: 3px; border-radius: 50%; background: #8b5cf6; }
+
+  /* ─── TIKTOK/SOLUTIO MOCK ─── */
+  .tiktok-mock {
+    background: #0a0a0a;
+    min-height: 280px;
+    display: flex;
+  }
+
+  .sol-sidebar {
+    width: 100px;
+    background: #111;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .sol-logo { font-size: 10px; font-weight: 700; color: #fff; margin-bottom: 14px; padding: 0 4px; letter-spacing: 0.08em; }
+  .sol-logo span { color: #d4a853; }
+
+  .sol-group { font-size: 6px; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-transform: uppercase; padding: 4px; margin-top: 8px; }
+
+  .sol-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border-radius: 4px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .sol-nav-item.active { background: rgba(212,168,83,0.1); color: #d4a853; }
+  .sol-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.5; flex-shrink: 0; }
+
+  .sol-main { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .sol-header { font-size: 13px; font-weight: 700; color: #fff; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+  .sol-period { font-size: 7px; color: rgba(255,255,255,0.3); }
+
+  .sol-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+
+  .sol-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .sol-stat-label { font-size: 6px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .sol-stat-val { font-size: 16px; font-weight: 700; color: #fff; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; filter: blur(5px); }
+  .sol-stat-delta { font-size: 7px; padding: 1px 5px; border-radius: 10px; display: inline-block; margin-top: 2px; }
+  .sol-stat-delta.down { background: rgba(239,68,68,0.15); color: #f87171; }
+  .sol-stat-delta.up { background: rgba(74,222,128,0.15); color: #4ade80; }
+
+  .sol-chart-area {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 10px;
+    flex: 1;
+  }
+
+  .sol-chart-title { font-size: 7px; font-weight: 500; color: rgba(255,255,255,0.4); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .sol-chart-line {
+    width: 100%; height: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sol-chart-line svg { width: 100%; height: 100%; }
+
+  /* ─── CPC MOCK ─── */
+  .cpc-mock {
+    background: #0c0f14;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .cpc-hexbg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='46' viewBox='0 0 40 46'%3E%3Cpath d='M20 0 L40 11.5 L40 34.5 L20 46 L0 34.5 L0 11.5 Z' fill='none' stroke='%232dd4bf' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: 40px 46px;
+  }
+
+  .cpc-brand {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    position: relative;
+  }
+
+  .cpc-title { font-size: 20px; font-weight: 700; color: #fff; position: relative; letter-spacing: -0.01em; }
+
+  .cpc-input-group { width: 100%; max-width: 200px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+
+  .cpc-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .cpc-btn {
+    background: #0d9488;
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    width: 100%;
+    position: relative;
+  }
+
+  .cpc-forgot { font-size: 8px; color: rgba(255,255,255,0.3); position: relative; cursor: pointer; }
+
+  /* ─── SKILLS ─── */
+  #skills { padding: 100px 0; border-top: 1px solid var(--border); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    padding: 0 60px;
+    background: var(--border);
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 48px 44px;
+  }
+
+  .skill-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .skill-icon svg { width: 18px; height: 18px; color: var(--accent2); }
+
+  .skill-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .skill-tag {
+    font-size: 10px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 120px 60px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-left h2 { margin-bottom: 20px; }
+
+  .contact-left p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  .contact-email {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.2s;
+  }
+
+  .contact-email:hover { color: var(--accent2); }
+
+  .contact-email-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-email-icon svg { width: 16px; height: 16px; }
+
+  .contact-right {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+  }
+
+  .contact-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-info-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .contact-info-item:first-child { padding-top: 0; }
+
+  .contact-info-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .contact-info-val {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text-muted); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .fade-up-1 { animation-delay: 0.1s; }
+  .fade-up-2 { animation-delay: 0.2s; }
+  .fade-up-3 { animation-delay: 0.35s; }
+  .fade-up-4 { animation-delay: 0.5s; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 60px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .project-card { grid-template-columns: 1fr; min-height: auto; }
+    .project-card.reverse { direction: ltr; }
+    .project-screen { min-height: 320px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+    .section-header { padding: 0 24px; }
+    .projects-grid { padding: 0 24px; }
+    .skills-grid { grid-template-columns: 1fr; padding: 0 24px; }
+    #contact { padding: 80px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 16px; text-align: center; }
+    .project-info { padding: 36px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">JP<span>.</span></a>
+  <ul>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="mailto:jplgmby@gmail.com" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <p class="hero-label fade-up">SaaS Product Designer &amp; UI/UX Specialist</p>
+
+  <h1 class="fade-up fade-up-1">
+    JP Lagumbay<br>
+    <span class="dim">Builds software</span><br>
+    <span class="dim">that works.</span>
+  </h1>
+
+  <p class="hero-sub fade-up fade-up-2">
+    I design and ship full-stack SaaS products — from property management platforms to e-commerce command centers — with a focus on clarity, speed, and precision.
+  </p>
+
+  <div class="hero-actions fade-up fade-up-3">
+    <a href="#projects" class="btn-primary">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+      View Work
+    </a>
+    <a href="mailto:jplgmby@gmail.com" class="btn-ghost">
+      Get in Touch
+    </a>
+  </div>
+
+  <div class="hero-stats fade-up fade-up-4">
+    <div>
+      <span class="stat-num">6+</span>
+      <div class="stat-label">SaaS Products Shipped</div>
+    </div>
+    <div>
+      <span class="stat-num">3</span>
+      <div class="stat-label">Industries Served</div>
+    </div>
+    <div>
+      <span class="stat-num">Full</span>
+      <div class="stat-label">Stack Coverage</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-header" style="padding-top:100px;">
+    <p class="section-tag">Selected Work</p>
+    <h2>Products I've <span class="muted">designed &amp; built</span></h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- 1. RENIGO HOMEOWNER APP -->
+    <div class="project-card">
+      <div class="project-info">
+        <div class="project-num">01 / 06</div>
+        <div class="project-tags">
+          <span class="tag green">Property Management</span>
+          <span class="tag">Mobile-First</span>
+          <span class="tag">PWA</span>
+        </div>
+        <h3>Renigo Homeowner App</h3>
+        <p class="project-desc">
+          A mobile-first progressive web app for homeowners and lot owners in residential estates. Manages dues, facility reservations, visitor logs, and community announcements — all in the palm of your hand.
+        </p>
+        <ul class="project-features">
+          <li>Association dues payment and billing tracking</li>
+          <li>Facility reservation system with availability calendar</li>
+          <li>Visitor management and gate pass generation</li>
+          <li>Community news and announcement board</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://www.renigo.app/" target="_blank" class="link-primary">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-screen screen-renigo">
+        <div class="screen-orb" style="width:300px;height:300px;background:radial-gradient(circle,rgba(106,171,124,0.2),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="mock-device mock-device-mobile">
+          <div class="mock-bar" style="background:#3a4e22;">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#ff5f57;"></div>
+              <div class="mock-dot" style="background:#febc2e;"></div>
+              <div class="mock-dot" style="background:#28c840;"></div>
+            </div>
+            <span class="mock-url">renigo.app</span>
+          </div>
+          <div class="mock-body renigo-mock">
+            <div class="renigo-title">Parkridge<br>Estate</div>
+            <div class="renigo-btn">Get Started</div>
+            <div class="renigo-dots">
+              <div class="renigo-dot"></div>
+              <div class="renigo-dot"></div>
+              <div class="renigo-dot active"></div>
+            </div>
+            <div class="renigo-powered">Powered by Renigo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. PREHAI ADMIN -->
+    <div class="project-card reverse">
+      <div class="project-info">
+        <div class="project-num">02 / 06</div>
+        <div class="project-tags">
+          <span class="tag green">Property Management</span>
+          <span class="tag">Admin Dashboard</span>
+          <span class="tag">Desktop</span>
+        </div>
+        <h3>PreHai Admin Dashboard</h3>
+        <p class="project-desc">
+          The command center for property managers and HOA administrators. A comprehensive desktop application covering member management, dues collection, helpdesk tickets, incident reports, and financial oversight.
+        </p>
+        <ul class="project-features">
+          <li>Member directory with approval workflows</li>
+          <li>Multi-module: Finance, Payments, Water, Vehicles, Garage</li>
+          <li>Helpdesk and incident report management</li>
+          <li>Live overview and construction tracking</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://prehai.poweredbyrenigo.com/" target="_blank" class="link-primary">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-screen screen-admin">
+        <div class="screen-orb" style="width:280px;height:280px;background:radial-gradient(circle,rgba(74,124,89,0.15),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="mock-device">
+          <div class="mock-bar" style="background:#fff;border-bottom:1px solid #e5e7eb;">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#ff5f57;"></div>
+              <div class="mock-dot" style="background:#febc2e;"></div>
+              <div class="mock-dot" style="background:#28c840;"></div>
+            </div>
+            <span class="mock-url" style="color:#aaa;">prehai.poweredbyrenigo.com</span>
+          </div>
+          <div class="mock-body admin-mock">
+            <div class="admin-topbar">
+              <span class="admin-topbar-title">Dashboard</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:8px;color:#6b7280;">Good evening!</span>
+                <div class="admin-avatar">JL</div>
+              </div>
+            </div>
+            <div class="admin-content">
+              <div class="admin-quick-actions">
+                <div class="admin-qa-btn">Verify Payments</div>
+                <div class="admin-qa-btn">Manage Tickets</div>
+                <div class="admin-qa-btn">Log Visitor</div>
+                <div class="admin-qa-btn">View Dues</div>
+              </div>
+              <div class="admin-stats">
+                <div class="admin-stat-card">
+                  <div class="admin-stat-label">Total Members</div>
+                  <div class="admin-stat-num" style="filter:blur(4px);">1,195</div>
+                  <div class="admin-stat-sub">Homeowners &amp; lot owners</div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="admin-stat-label">Monthly Collections</div>
+                  <div class="admin-stat-num green" style="filter:blur(4px);">₱0</div>
+                  <div class="admin-stat-sub">Water + association dues</div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="admin-stat-label">Collection Rate</div>
+                  <div class="admin-stat-num green" style="filter:blur(4px);">0.1%</div>
+                  <div class="admin-stat-sub">All-time collected</div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="admin-stat-label">Unpaid Bills</div>
+                  <div class="admin-stat-num amber" style="filter:blur(4px);">6,202</div>
+                  <div class="admin-stat-sub">Outstanding dues</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PREHAI SECURE -->
+    <div class="project-card">
+      <div class="project-info">
+        <div class="project-num">03 / 06</div>
+        <div class="project-tags">
+          <span class="tag green">Property Management</span>
+          <span class="tag">Security</span>
+          <span class="tag">GPS-Enabled</span>
+        </div>
+        <h3>PreHai Secure</h3>
+        <p class="project-desc">
+          A GPS-enabled security and maintenance app for on-site staff. Designed for mobile, it allows guards and maintenance workers to log check-ins, verify visitor entry, and submit incident reports — all tied to precise location data.
+        </p>
+        <ul class="project-features">
+          <li>Real-time GPS-verified security check-ins</li>
+          <li>Visitor verification and gate pass validation</li>
+          <li>Incident report submission with geolocation</li>
+          <li>Maintenance task management for field workers</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://prehaisecure.poweredbyrenigo.com/" target="_blank" class="link-primary">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-screen screen-secure">
+        <div class="screen-orb" style="width:250px;height:250px;background:radial-gradient(circle,rgba(74,124,89,0.2),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="mock-device mock-device-mobile">
+          <div class="mock-bar" style="background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#ff5f57;"></div>
+              <div class="mock-dot" style="background:#febc2e;"></div>
+              <div class="mock-dot" style="background:#28c840;"></div>
+            </div>
+            <span class="mock-url" style="color:#aaa;">prehaisecure.com</span>
+          </div>
+          <div class="mock-body secure-mock">
+            <div class="secure-bg"></div>
+            <div class="secure-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="secure-app-name">Parkridge Secure</div>
+            <div class="secure-subtitle">Sign in to continue</div>
+            <div class="secure-input-group">
+              <div class="secure-input">Email</div>
+              <div class="secure-input">Password</div>
+              <div class="secure-btn">Sign In</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ERP SUITE -->
+    <div class="project-card reverse">
+      <div class="project-info">
+        <div class="project-num">04 / 06</div>
+        <div class="project-tags">
+          <span class="tag blue">Manufacturing ERP</span>
+          <span class="tag">Desktop</span>
+          <span class="tag">Enterprise</span>
+        </div>
+        <h3>Renigo ERP Suite</h3>
+        <p class="project-desc">
+          A full-scale enterprise resource planning system purpose-built for packaging manufacturers. From raw material intake to finished goods, job orders to payroll — every operational thread runs through a single, cohesive interface.
+        </p>
+        <ul class="project-features">
+          <li>End-to-end production &amp; batch tracking</li>
+          <li>Barcode generation, scanning, and inventory management</li>
+          <li>Sales, CRM, and customer database</li>
+          <li>Accounting, attendance, payroll &amp; HR modules</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://erpsuite.poweredbyrenigo.com/" target="_blank" class="link-primary">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-screen screen-erp">
+        <div class="screen-orb" style="width:300px;height:300px;background:radial-gradient(circle,rgba(59,130,246,0.12),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="mock-device">
+          <div class="mock-bar" style="background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#ff5f57;"></div>
+              <div class="mock-dot" style="background:#febc2e;"></div>
+              <div class="mock-dot" style="background:#28c840;"></div>
+            </div>
+            <span class="mock-url" style="color:#aaa;">erpsuite.poweredbyrenigo.com</span>
+          </div>
+          <div class="mock-body erp-mock">
+            <div class="erp-sidebar">
+              <div class="erp-logo">Renigo ERP</div>
+              <div class="erp-nav-item active"><span class="erp-nav-dot"></span>Dashboard</div>
+              <div class="erp-nav-group">Operations</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>Raw Materials</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>Production</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>Warehouse</div>
+              <div class="erp-nav-group">Sales</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>Job Orders</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>Customers</div>
+              <div class="erp-nav-group">Marketing</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>CRM</div>
+              <div class="erp-nav-item"><span class="erp-nav-dot"></span>Catalog</div>
+            </div>
+            <div class="erp-main">
+              <div>
+                <div class="erp-header">Dashboard</div>
+                <div class="erp-sub">Sales, production, inventory &amp; calendar</div>
+              </div>
+              <div class="erp-stats">
+                <div class="erp-stat">
+                  <div class="erp-stat-label">Revenue</div>
+                  <div class="erp-stat-val">₱9.3M</div>
+                </div>
+                <div class="erp-stat">
+                  <div class="erp-stat-label">Finished Goods</div>
+                  <div class="erp-stat-val" style="filter:none;">9,713</div>
+                </div>
+              </div>
+              <div class="erp-cal">
+                <div class="erp-cal-header">
+                  <div class="erp-cal-title">April 2026</div>
+                </div>
+                <div class="erp-cal-grid">
+                  <div class="erp-cal-day">Su</div><div class="erp-cal-day">Mo</div><div class="erp-cal-day">Tu</div><div class="erp-cal-day">We</div><div class="erp-cal-day">Th</div><div class="erp-cal-day">Fr</div><div class="erp-cal-day">Sa</div>
+                  <div class="erp-cal-day"></div><div class="erp-cal-day"></div><div class="erp-cal-day">1</div><div class="erp-cal-day has-event">2</div><div class="erp-cal-day">3</div><div class="erp-cal-day">4</div><div class="erp-cal-day">5</div>
+                  <div class="erp-cal-day has-event">6</div><div class="erp-cal-day">7</div><div class="erp-cal-day has-event">8</div><div class="erp-cal-day">9</div><div class="erp-cal-day">10</div><div class="erp-cal-day has-event">11</div><div class="erp-cal-day">12</div>
+                  <div class="erp-cal-day">13</div><div class="erp-cal-day has-event">14</div><div class="erp-cal-day">15</div><div class="erp-cal-day has-event">16</div><div class="erp-cal-day has-event">17</div><div class="erp-cal-day">18</div><div class="erp-cal-day">19</div>
+                  <div class="erp-cal-day">20</div><div class="erp-cal-day">21</div><div class="erp-cal-day">22</div><div class="erp-cal-day">23</div><div class="erp-cal-day">24</div><div class="erp-cal-day">25</div><div class="erp-cal-day">26</div>
+                  <div class="erp-cal-day">27</div><div class="today erp-cal-day">28</div><div class="erp-cal-day">29</div><div class="erp-cal-day">30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. TIKTOK SHOP MANAGER -->
+    <div class="project-card">
+      <div class="project-info">
+        <div class="project-num">05 / 06</div>
+        <div class="project-tags">
+          <span class="tag gold">E-Commerce</span>
+          <span class="tag">Multi-Tenant</span>
+          <span class="tag">Analytics</span>
+        </div>
+        <h3>SOLUTIO — TikTok Shop Manager</h3>
+        <p class="project-desc">
+          A multi-tenant command center for TikTok Shop sellers, agencies, and partners. Unifies orders, product catalog, financial statements, and affiliate GMV tracking across multiple connected shops in a single dark, precision interface.
+        </p>
+        <ul class="project-features">
+          <li>Real-time revenue, orders &amp; conversion tracking</li>
+          <li>Product sync and bulk catalog management</li>
+          <li>Financial statements: settlements, withdrawals, cancellations</li>
+          <li>CRM directory and customer message center</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://tiktokshopmanager.poweredbyrenigo.com/" target="_blank" class="link-primary">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-screen screen-tiktok">
+        <div class="screen-orb" style="width:320px;height:320px;background:radial-gradient(circle,rgba(212,168,83,0.08),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="mock-device">
+          <div class="mock-bar" style="background:#111;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#ff5f57;"></div>
+              <div class="mock-dot" style="background:#febc2e;"></div>
+              <div class="mock-dot" style="background:#28c840;"></div>
+            </div>
+            <span class="mock-url">tiktokshopmanager.com</span>
+          </div>
+          <div class="mock-body tiktok-mock">
+            <div class="sol-sidebar">
+              <div class="sol-logo">SOL<span>UTIO</span></div>
+              <div class="sol-nav-item active"><span class="sol-dot"></span>Overview</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Orders</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Products</div>
+              <div class="sol-group">Finance</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Statements</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Payments</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Withdrawals</div>
+              <div class="sol-group">CRM</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Directory</div>
+              <div class="sol-nav-item"><span class="sol-dot"></span>Messages</div>
+            </div>
+            <div class="sol-main">
+              <div>
+                <div class="sol-header">Dashboard Overview</div>
+                <div class="sol-period">Last 30 days · local currency</div>
+              </div>
+              <div class="sol-stats">
+                <div class="sol-stat">
+                  <div class="sol-stat-label">Revenue</div>
+                  <div class="sol-stat-val">₱869K</div>
+                  <div class="sol-stat-delta down">-58%</div>
+                </div>
+                <div class="sol-stat">
+                  <div class="sol-stat-label">Orders</div>
+                  <div class="sol-stat-val" style="filter:none;">990</div>
+                  <div class="sol-stat-delta down">-69%</div>
+                </div>
+                <div class="sol-stat">
+                  <div class="sol-stat-label">Conversion</div>
+                  <div class="sol-stat-val" style="filter:none;">1.33%</div>
+                  <div class="sol-stat-delta down">-16%</div>
+                </div>
+                <div class="sol-stat">
+                  <div class="sol-stat-label">Avg. Order</div>
+                  <div class="sol-stat-val" style="filter:none;">₱872</div>
+                  <div class="sol-stat-delta up">+7%</div>
+                </div>
+              </div>
+              <div class="sol-chart-area">
+                <div class="sol-chart-title">Revenue &amp; Orders Trend</div>
+                <div class="sol-chart-line">
+                  <svg viewBox="0 0 200 40" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d4a853" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#d4a853" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,35 C20,30 30,10 50,18 C70,26 80,5 100,12 C120,19 130,28 150,15 C170,3 185,20 200,16" stroke="#d4a853" stroke-width="1.5" fill="none"/>
+                    <path d="M0,35 C20,30 30,10 50,18 C70,26 80,5 100,12 C120,19 130,28 150,15 C170,3 185,20 200,16 L200,40 L0,40 Z" fill="url(#lg1)"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CPC AFFILIATE -->
+    <div class="project-card reverse">
+      <div class="project-info">
+        <div class="project-num">06 / 06</div>
+        <div class="project-tags">
+          <span class="tag teal">Affiliate Marketing</span>
+          <span class="tag">Analytics</span>
+          <span class="tag">CPC</span>
+        </div>
+        <h3>CPC Analytics Platform</h3>
+        <p class="project-desc">
+          A click-tracking and affiliate analytics platform for CPC-based newsletter sponsorships and advertising campaigns. Designed to give advertisers and publishers transparent, real-time visibility into clicks, CTR, and campaign performance.
+        </p>
+        <ul class="project-features">
+          <li>Click and CTR report dashboard in real time</li>
+          <li>Newsletter sponsorship and ad slot management</li>
+          <li>Campaign performance tracking by publisher</li>
+          <li>Affiliate revenue attribution and payout tracking</li>
+        </ul>
+        <div class="project-links">
+          <a href="http://72.62.243.104:4173/" target="_blank" class="link-primary">
+            View Live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="project-screen screen-cpc">
+        <div class="screen-orb" style="width:280px;height:280px;background:radial-gradient(circle,rgba(45,212,191,0.08),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="mock-device mock-device-mobile">
+          <div class="mock-bar" style="background:#0c0f14;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#ff5f57;"></div>
+              <div class="mock-dot" style="background:#febc2e;"></div>
+              <div class="mock-dot" style="background:#28c840;"></div>
+            </div>
+            <span class="mock-url">cpc analytics</span>
+          </div>
+          <div class="mock-body cpc-mock">
+            <div class="cpc-hexbg"></div>
+            <div class="cpc-brand">CPC Analytics</div>
+            <div class="cpc-title">Sign in</div>
+            <div class="cpc-input-group">
+              <div class="cpc-input">Email</div>
+              <div class="cpc-input">Password</div>
+              <div class="cpc-btn">Sign In</div>
+            </div>
+            <div class="cpc-forgot">Forgot password?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /projects-grid -->
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-header" style="padding-top:100px;">
+    <p class="section-tag">Capabilities</p>
+    <h2>What I <span class="muted">bring to the table</span></h2>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      </div>
+      <div class="skill-name">Product Design</div>
+      <p class="skill-desc">End-to-end product design from user flows and wireframes to high-fidelity interfaces that actually ship. I prioritize clarity, speed, and professional visual weight.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">UI Systems</span>
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Prototyping</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg>
+      </div>
+      <div class="skill-name">Frontend Development</div>
+      <p class="skill-desc">I build the interfaces I design. From responsive layouts to complex data dashboards, I write clean, maintainable frontend code that performs at scale.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">React / Vue</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">PWA</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <div class="skill-name">Full-Stack SaaS</div>
+      <p class="skill-desc">I architect and ship complete SaaS products — backend APIs, databases, auth, and deployment — built to production quality and designed to grow.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Supabase</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="skill-name">UX Research</div>
+      <p class="skill-desc">I design for real users by starting with their actual workflows. Information architecture, user testing, and data-driven iteration are built into every project.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">User Flows</span>
+        <span class="skill-tag">Journey Mapping</span>
+        <span class="skill-tag">Usability Testing</span>
+        <span class="skill-tag">IA</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      </div>
+      <div class="skill-name">Data Dashboards</div>
+      <p class="skill-desc">Complex data made readable. I design and build analytics dashboards that surface insight without cognitive overload — for operations, finance, and growth teams.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Charts.js</span>
+        <span class="skill-tag">Recharts</span>
+        <span class="skill-tag">KPI Design</span>
+        <span class="skill-tag">Real-time</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 19.07a10 10 0 010-14.14"/><path d="M22 12a10 10 0 01-10 10"/><path d="M12 2a10 10 0 0110 10"/></svg>
+      </div>
+      <div class="skill-name">Multi-Industry SaaS</div>
+      <p class="skill-desc">Property management, manufacturing ERP, e-commerce, affiliate marketing — I adapt design language and system architecture to the specific needs of each industry.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">PropTech</span>
+        <span class="skill-tag">ManufacturingTech</span>
+        <span class="skill-tag">E-Commerce</span>
+        <span class="skill-tag">AdTech</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="section-tag">Let's Work Together</p>
+    <h2>Got a product<br><span class="muted">to build?</span></h2>
+    <p>I take on select projects where I can make a real difference. If you have a SaaS product, a dashboard, or an operational tool that needs serious design and engineering, let's talk.</p>
+    <a href="mailto:jplgmby@gmail.com" class="contact-email">
+      <div class="contact-email-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      jplgmby@gmail.com
+    </a>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-info-item">
+      <span class="contact-info-label">Based In</span>
+      <span class="contact-info-val">Philippines</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Availability</span>
+      <span class="contact-info-val">Open to new projects</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Preferred Work</span>
+      <span class="contact-info-val">SaaS Design &amp; Build</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Industries</span>
+      <span class="contact-info-val">PropTech, E-Commerce, Enterprise</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Response Time</span>
+      <span class="contact-info-val">Within 24 hours</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-copy">© 2026 JP Lagumbay. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="mailto:jplgmby@gmail.com">Email</a>
+    <a href="#projects">Work</a>
+    <a href="#skills">Skills</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(32px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
